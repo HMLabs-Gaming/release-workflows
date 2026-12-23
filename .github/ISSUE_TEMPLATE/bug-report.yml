@@ -1,0 +1,79 @@
+name: "BUG: Release Workflows"
+description: "Report a problem with the reusable CI or release workflows."
+title: "[BUG: Release Workflows] "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [documentation](https://release-workflows.gaming.hmlabs.eu/) before opening an issue.
+        Do not include tokens, secrets, private webhook URLs, or other credentials.
+
+  - type: input
+    id: workflow-ref
+    attributes:
+      label: "Workflow version or ref"
+      description: "Which release-workflows tag, branch, or commit are you using?"
+      placeholder: "e.g. v1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: "Affected workflow"
+      options:
+        - CI
+        - Release
+        - Publishing
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: project-type
+    attributes:
+      label: "Project type"
+      options:
+        - Mod
+        - Plugin
+        - Modpack
+        - Resource pack
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: "What happened?"
+      description: "Describe the error and what you expected to happen."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps to Reproduce"
+      description: "Include the relevant caller workflow configuration with secrets removed."
+    validations:
+      required: true
+
+  - type: input
+    id: run
+    attributes:
+      label: "GitHub Actions run URL"
+      description: "Link to a relevant run if it can be shared publicly."
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / error output"
+      description: "Share relevant sanitized output. Do not include secrets."
+      render: text
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional Information"
