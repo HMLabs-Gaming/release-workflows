@@ -384,7 +384,7 @@ jobs:
           channel: ${{ inputs.hangar-channel }}
           description: ${{ github.event.release.body }}
           files: ${{ steps.hangar-files.outputs.json }}
-          platform_dependencies: ${{ needs.build-and-release.outputs.hangar-platform-dependencies != '' && needs.build-and-release.outputs.hangar-platform-dependencies || inputs.hangar-platform-dependencies }}
+          platform_dependencies: ${{ inputs.hangar-platform-dependencies != '' && inputs.hangar-platform-dependencies != '{}' && inputs.hangar-platform-dependencies || needs.build-and-release.outputs.hangar-platform-dependencies || '{}' }}
 
   discord-release:
     needs:
