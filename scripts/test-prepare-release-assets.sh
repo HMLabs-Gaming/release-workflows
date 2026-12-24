@@ -29,14 +29,15 @@ PY
 PROJECT_SLUG=demo RELEASE_VERSION=v1 ARTIFACTS_JSON='[
   {"path":"target/plugin.jar","loader":"fabric","publish":{"modrinth":"fabric","curseforge":"fabric"}},
   {"path":"target/plugin.jar","loader":"neoforge","publish":{"modrinth":"neoforge"}},
-  {"path":"target/plugin.jar","loader":"bukkit"}
+  {"path":"target/plugin.jar","loader":"bukkit","publish":{"modrinth":["bukkit","spigot","paper","purpur"]}}
 ]' bash "$ROOT/scripts/prepare-release-assets.sh"
 python3 - <<'PY'
 import json
 matrices = {key: json.loads(value) for key, value in (line.split("=", 1) for line in open("outputs"))}
 fabric = {"file":"demo-1-fabric.jar", "loader":"fabric", "suffix":"-fabric"}
 neo = {"file":"demo-1-neoforge.jar", "loader":"neoforge", "suffix":"-neoforge"}
-assert matrices == {"modrinth-matrix":[fabric, neo], "curseforge-matrix":[fabric]}
+bukkit = {"file":"demo-1-bukkit.jar", "loader":"bukkit\nspigot\npaper\npurpur", "suffix":"-bukkit"}
+assert matrices == {"modrinth-matrix":[fabric, neo, bukkit], "curseforge-matrix":[fabric]}
 PY
 test -f release-assets/demo-bukkit.jar
 test -f platform-assets/demo-1-bukkit.jar

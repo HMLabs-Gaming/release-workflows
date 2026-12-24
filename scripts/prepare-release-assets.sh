@@ -51,12 +51,16 @@ for item in artifacts:
         targets = item.get("publish", {})
         if not isinstance(targets, dict) or targets.keys() - set(publishers):
             raise SystemExit("publish must map modrinth or curseforge to loader IDs")
-        for publisher, loader_id in targets.items():
-            if not isinstance(loader_id, str) or not re.fullmatch(r"[a-z0-9_-]+", loader_id):
+        for publisher, value in targets.items():
+            loader_ids = value if isinstance(value, list) else [value]
+            if not loader_ids or any(
+                not isinstance(loader_id, str) or not re.fullmatch(r"[a-z0-9_-]+", loader_id)
+                for loader_id in loader_ids
+            ):
                 raise SystemExit(f"Invalid {publisher} loader ID")
             if not loader or not re.fullmatch(r"[a-zA-Z0-9]+", ext[1:]):
                 raise SystemExit("Routed artifacts require a loader label and a simple extension")
-            matrices[publisher].append(dict(file=names[0], loader=loader_id, suffix="-" + loader.lower()))
+            matrices[publisher].append(dict(file=names[0], loader="\n".join(loader_ids), suffix="-" + loader.lower()))
     for index, name in enumerate(names):
         if name in seen:
             raise SystemExit(f"Duplicate output filename: {name}")

@@ -33,10 +33,10 @@ For mixed builds, add a `publish` map to an artifact in `artifacts-json`:
 artifacts-json: >-
   [{"path":"fabric/build/libs/demo-{version}.jar","loader":"fabric","publish":{"modrinth":"fabric","curseforge":"fabric"}},
    {"path":"neo/build/libs/demo-{version}.jar","loader":"neoforge","publish":{"modrinth":"neoforge"}},
-   {"path":"plugin/build/libs/demo-{version}.jar","loader":"bukkit"}]
+   {"path":"plugin/build/libs/demo-{version}.jar","loader":"bukkit","publish":{"modrinth":["bukkit","spigot","paper","purpur"]}}]
 ```
 
-With any `publish` map present, only explicitly listed destinations receive each file. An empty map skips both publishers. Each destination needs its existing project ID and token. Each selected file gets its own version and display name with the artifact label appended, such as `v1.0-fabric`. Use a unique loader label for each routed artifact. The map values override the global loader list. Game versions still apply to the entire build. GitHub assets and Hangar file selection follow their existing rules.
+With any `publish` map present, only explicitly listed destinations receive each file. An empty map skips both publishers. Each destination needs its existing project ID and token. Each selected file gets its own version and display name with the artifact label appended, such as `v1.0-fabric`. Use a unique loader label for each routed artifact. Each map value accepts a single loader ID or a non-empty array of IDs. An array publishes one version with all listed loaders. These values override the global loader list. Game versions still apply to the entire build. GitHub assets and Hangar file selection follow their existing rules.
 
 Without a map, both publishers retain the original bundle and metadata. Deploy the workflow and helper together before using this option. Older workflows ignore the map and publish the entire bundle.
 
