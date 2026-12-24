@@ -25,6 +25,21 @@ When loader or game-version inputs are empty, the release workflow attempts limi
 
 Detection is best effort, not a complete project model. In particular, one project can produce several files for different loaders or platforms. Set explicit metadata if detection is absent, incomplete, or unsuitable for the platform/project. The provided loader list is applied to both configured publishers; if their platform classifications differ, check the publisher's accepted values and adjust the workflow or metadata deliberately.
 
+### Publishing individual artifacts
+
+For mixed builds, add a `publish` map to an artifact in `artifacts-json`:
+
+```yaml
+artifacts-json: >-
+  [{"path":"fabric/build/libs/demo-{version}.jar","loader":"fabric","publish":{"modrinth":"fabric","curseforge":"fabric"}},
+   {"path":"neo/build/libs/demo-{version}.jar","loader":"neoforge","publish":{"modrinth":"neoforge"}},
+   {"path":"plugin/build/libs/demo-{version}.jar","loader":"bukkit"}]
+```
+
+With any `publish` map present, only explicitly listed destinations receive each file. An empty map skips both publishers. Each destination needs its existing project ID and token. Each selected file gets its own version and display name with the artifact label appended, such as `v1.0-fabric`. Use a unique loader label for each routed artifact. The map values override the global loader list. Game versions still apply to the entire build. GitHub assets and Hangar file selection follow their existing rules.
+
+Without a map, both publishers retain the original bundle and metadata. Deploy the workflow and helper together before using this option. Older workflows ignore the map and publish the entire bundle.
+
 ## Hangar (plugins only)
 
 Hangar is supported for plugin projects. The job runs only when both `hangar-project-slug` and `hangar-files` are non-empty.
