@@ -376,7 +376,7 @@ jobs:
               output.write("HANGAR_FILES_JSON\n")
           PY
       - name: Publish plugin to Hangar
-        uses: HMLabs-Gaming/Hangar-Publish@v2.3.0
+        uses: HMLabs-Gaming/Hangar-Publish@v2.3.1
         with:
           api_token: ${{ secrets.HANGAR_API_TOKEN }}
           slug: ${{ inputs.hangar-project-slug }}
