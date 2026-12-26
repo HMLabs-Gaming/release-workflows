@@ -1,3 +1,10 @@
+---
+title: "Contributing and maintaining this repository"
+description: "Maintain shared workflows, templates and documentation."
+sidebar:
+  order: 7
+---
+
 # Contributing and maintaining this repository
 
 This is an open source repository and the shared release-workflow library used primarily by HMLabs Gaming's own projects. A change can affect internal releases, external users who track this repository, and people maintaining a fork. Keep all three use cases in mind: internal conventions may be documented as defaults, but avoid baking private project assumptions into reusable behavior.

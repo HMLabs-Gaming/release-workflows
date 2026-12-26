@@ -1,3 +1,10 @@
+---
+title: "Platform publishing"
+description: "Publish releases to Modrinth, CurseForge and Hangar."
+sidebar:
+  order: 5
+---
+
 # Platform publishing
 
 The reusable release workflow attaches assets to GitHub Releases first, then starts optional platform publisher jobs. Publisher jobs consume the versioned files; GitHub Releases retain both the versioned asset and its versionless alias. A failed platform job does not remove files already attached to the GitHub Release.

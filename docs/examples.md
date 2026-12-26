@@ -1,3 +1,10 @@
+---
+title: "Example: HM Basic Play modpack"
+description: "Follow the HM Basic Play Packwiz release workflow."
+sidebar:
+  order: 6
+---
+
 # Example: HM Basic Play modpack
 
 [HM Basic Play](https://github.com/HMLabs-Gaming/hm-basic-play) is a real Packwiz modpack that uses this repository's reusable workflows. Its CI exports Modrinth and CurseForge formats, and its published-release workflow builds and publishes the pack to GitHub Releases, Modrinth, and CurseForge.

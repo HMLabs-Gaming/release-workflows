@@ -1,3 +1,10 @@
+---
+title: "Artifact naming rules"
+description: "Name release artifacts and select build outputs."
+sidebar:
+  order: 3
+---
+
 # Artifact naming rules
 
 Each configured build output is copied twice and uploaded to the **same GitHub Release**: a versioned asset and a versionless alias.

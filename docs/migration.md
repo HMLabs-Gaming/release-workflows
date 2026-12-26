@@ -1,3 +1,10 @@
+---
+title: "Migrating an existing project"
+description: "Migrate a project to the shared release workflows."
+sidebar:
+  order: 8
+---
+
 # Migrating an existing project
 
 Use this guide when replacing a project's existing CI or release automation with the shared workflows. Migrate one consuming repository at a time. This is a rollout checklist; use the [setup guide](./setup) for a new project or fork.

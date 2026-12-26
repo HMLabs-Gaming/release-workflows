@@ -1,3 +1,10 @@
+---
+title: "Secrets and permissions"
+description: "Configure workflow permissions and publishing credentials."
+sidebar:
+  order: 4
+---
+
 # Secrets and permissions
 
 Keep publishing credentials in the consuming project's repository or organization Actions secrets. Never put secret values in this public repository, workflow inputs, logs, release notes, or artifacts.

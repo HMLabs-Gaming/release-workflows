@@ -1,0 +1,29 @@
+name: Refresh HMLabs documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request website build
+        env:
+          HOOK: ${{ secrets.VERCEL_DOCS_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          if [[ -z "$HOOK" ]]; then
+            echo "Documentation deploy hook is not configured. Skipping."
+            exit 0
+          fi
+          if [[ "$HOOK" != https://api.vercel.com/v1/integrations/deploy/* ]] ||
+             ! status=$(curl --silent --output /dev/null --max-time 30 --request POST --write-out '%{http_code}' "$HOOK") ||
+             [[ "$status" != 2?? ]]; then
+            echo "::error::Documentation build request failed"
+            exit 1
+          fi

@@ -1,9 +1,12 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-  title: "HMG Release Workflows",
+  title: "HMLabs Gaming Release Workflows",
   description: "Reusable GitHub Actions workflows, templates, and scripts for Minecraft releases",
   themeConfig: {
+    editLink: {
+      pattern: "https://github.com/HMLabs-Gaming/release-workflows/edit/main/docs/:path",
+    },
     sidebar: [
       {
         text: "Documentation",

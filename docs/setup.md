@@ -1,3 +1,10 @@
+---
+title: "Set up a project or fork"
+description: "Configure CI and publishing for a project or fork."
+sidebar:
+  order: 2
+---
+
 # Set up a project or fork
 
 These instructions are for adding the workflows to a consuming Minecraft project, whether it belongs to HMLabs Gaming or is a fork of this workflow repository. Copy the relevant caller examples into the **project repository**; GitHub only exposes files under this repository's `.github/workflows/` as reusable workflows.

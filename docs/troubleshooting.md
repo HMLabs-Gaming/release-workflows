@@ -1,3 +1,10 @@
+---
+title: "Troubleshooting"
+description: "Diagnose build and publishing failures."
+sidebar:
+  order: 9
+---
+
 # Troubleshooting
 
 ## Reusable workflow not found
