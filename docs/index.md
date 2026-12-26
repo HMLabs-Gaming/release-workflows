@@ -1,11 +1,11 @@
 ---
-title: "HMLabs Gaming Release Workflows"
+title: "Release Workflows"
 description: "Reusable GitHub Actions and templates for Minecraft releases."
 sidebar:
   order: 1
 ---
 
-# HMLabs Gaming Release Workflows
+# Release Workflows
 
 This repository contains reusable GitHub Actions workflows, caller templates, and helper scripts for Minecraft release automation. It is used primarily for HMLabs Gaming's own GitHub and Modrinth projects, while remaining open source for contributors and people who want to fork and adapt it.
 
